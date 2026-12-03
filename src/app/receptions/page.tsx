@@ -31,12 +31,18 @@ interface EntiteOption {
 export default function ReceptionCartesPage() {
   const router = useRouter();
 
-  // Valeurs par défaut requises (Date fixée par défaut au 20/10/2026)
-  const defaultDateReception = '2026-10-20';
-  const todayDate = new Date().toISOString().split('T')[0];
+  // Valeurs par défaut requises (Date fixée par défaut sur la date du jour)
+  const getTodayDate = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+  const todayDate = getTodayDate();
   const [anneeAcademique, setAnneeAcademique] = useState('2026-2027');
   const [selectedEntite, setSelectedEntite] = useState<EntiteOption | null>(null);
-  const [dateReception, setDateReception] = useState(defaultDateReception);
+  const [dateReception, setDateReception] = useState(todayDate);
   const [quantite, setQuantite] = useState<string>('');
   const [observation, setObservation] = useState('');
 
@@ -148,7 +154,7 @@ export default function ReceptionCartesPage() {
       setQuantite('');
       setObservation('');
       setSelectedEntite(null);
-      setDateReception(defaultDateReception);
+      setDateReception(getTodayDate());
 
       // Mettre à jour la liste des dernières réceptions
       fetchRecentReceptions();
@@ -340,7 +346,7 @@ export default function ReceptionCartesPage() {
             )}
           </div>
 
-          {/* 3. Date de Réception* (Par défaut 20/10/2026) */}
+          {/* 3. Date de Réception* (Par défaut date du jour) */}
           <div>
             <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
@@ -348,13 +354,13 @@ export default function ReceptionCartesPage() {
                 <span>Date de Réception *</span>
               </span>
               <div className="flex items-center gap-2">
-                {dateReception !== defaultDateReception && (
+                {dateReception !== todayDate && (
                   <button
                     type="button"
-                    onClick={() => setDateReception(defaultDateReception)}
+                    onClick={() => setDateReception(getTodayDate())}
                     className="text-[10px] text-orange-400 hover:text-orange-300 font-semibold underline active:scale-95 transition"
                   >
-                    Remettre au 20/10/2026
+                    Remettre à aujourd&apos;hui
                   </button>
                 )}
                 <span className="text-[11px] text-orange-400 font-semibold lowercase">requis</span>
